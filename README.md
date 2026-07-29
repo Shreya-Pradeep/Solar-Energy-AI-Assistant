@@ -38,7 +38,7 @@ The current implementation is built using the available internship dataset and w
 
 ## Project Architecture
 
-![Project Architecture](images/Architecture diagram.png)
+![Project Architecture](images/architecture.png)
 
 ---
 
