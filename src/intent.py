@@ -1,37 +1,81 @@
 def detect_intent(question):
 
-    question = question.lower()
+    question = question.lower().strip()
 
-    if any(word in question for word in [
-        "battery",
-        "battery health",
-        "battery condition",
-        "battery status"
-    ]):
-        return "battery"
+    intents = {
 
-    elif any(word in question for word in [
-        "solar",
-        "pv",
-        "pv current",
-        "solar current",
-        "solar generation"
-    ]):
-        return "pv"
+        "battery": [
+            "battery",
+            "battery health",
+            "battery condition",
+            "battery status",
+            "battery voltage",
+            "how is my battery",
+            "is battery healthy",
+            "battery performance"
+        ],
 
-    elif any(word in question for word in [
-        "load",
-        "load status"
-    ]):
-        return "load"
+        "pv": [
+            "solar",
+            "pv",
+            "solar generation",
+            "pv current",
+            "solar current",
+            "solar output",
+            "solar performance",
+            "solar energy",
+            "how much solar",
+            "peak solar",
+            "highest solar"
+        ],
 
-    elif any(word in question for word in [
-        "summary",
-        "overall",
-        "system",
-        "business"
-    ]):
-        return "summary"
+        "load": [
+            "load",
+            "load current",
+            "load status",
+            "power consumption",
+            "system load",
+            "electric load"
+        ],
 
-    else:
-        return "unknown"
+        "forecast": [
+            "forecast",
+            "future",
+            "predict",
+            "prediction",
+            "tomorrow",
+            "next",
+            "future generation",
+            "future solar"
+        ],
+
+        "summary": [
+            "summary",
+            "overall",
+            "system",
+            "business",
+            "report",
+            "system report",
+            "system summary",
+            "overall status",
+            "overall performance",
+            "how is my solar system"
+        ],
+
+        "help": [
+        "help",
+        "commands",
+        "options",
+        "what can you do",
+        "what are your features",
+        "how can you help",
+        "available commands"
+    ],
+ }
+
+    for intent, keywords in intents.items():
+
+        if any(keyword in question for keyword in keywords):
+            return intent
+
+    return "unknown"
